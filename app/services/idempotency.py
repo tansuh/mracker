@@ -2,7 +2,7 @@ import hashlib
 import json
 import time
 
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models import IdempotencyKey, Transaction
@@ -56,9 +56,16 @@ def create_transaction_idempotent(
     # we won the claim - actually do the work
     try:
         txn = post_transaction(db, entries=entries, tx_type=tx_type, metadata={**(metadata or {}), "_idempotency_key": idempotency_key})
-    except Exception:
+    except Exception as exc:
+        # a failed flush leaves the session unusable until it is rolled back
+        db.rollback()
+        if isinstance(exc, DBAPIError) and exc.connection_invalidated:
+            # the connection dropped, so the commit may have gone through.
+            # keep the key: releasing it could let a retry pay twice.
+            # reconciliation will complete or delete it.
+            raise
         # the operation never completed - release the key so a corrected
-        # retry isn't blocked forever. 
+        # retry isn't blocked forever.
         db.query(IdempotencyKey).filter(IdempotencyKey.key == idempotency_key).delete()
         db.commit()
         raise

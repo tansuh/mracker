@@ -234,7 +234,7 @@ docker compose exec postgres createdb -U ledger mracker_test   # first time only
 pytest tests/ -v
 ```
 
-They cover ledger validation, webhook signing and enqueueing, and ten concurrent requests sharing one idempotency key. CI runs them, plus a Docker build, on every push to `main` and every pull request.
+They cover ledger validation, webhook signing and enqueueing, idempotency-key recovery after database errors, and ten concurrent requests sharing one idempotency key. CI runs them, plus a Docker build, on every push to `main` and every pull request.
 
 ## Limitations
 
