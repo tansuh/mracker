@@ -8,7 +8,7 @@ Every money movement is recorded as a transaction made of two or more ledger ent
 
 ![Terminal demo: posting a payment, safely retrying it with the same idempotency key, checking the balance, rejecting an unbalanced transaction, and receiving a signed webhook](docs/demo.gif)
 
-**Contents:** [Quickstart](#quickstart) · [How it works](#how-it-works) · [API](#api) · [Webhooks](#webhooks) · [Reconciliation](#reconciliation) · [Development](#development) · [Limitations](#limitations)
+**Contents:** [Quickstart](#quickstart) · [How it works](#how-it-works) · [API](#api) · [Webhooks](#webhooks) · [Reconciliation](#reconciliation) · [Development](#development) · [Limitations](#limitations) · [License](#license)
 
 ## Features
 
@@ -244,3 +244,7 @@ Still to do:
 - **More endpoints.** You can't create or list accounts, fetch a single transaction, or list an account's history.
 - **Overdraft protection.** A customer account can go negative, which a payments API has to prevent.
 - **Fuller responses.** Transaction responses leave out the type, metadata and `created_at`, and balance responses leave out the currency.
+
+## License
+
+[MIT](LICENSE)
