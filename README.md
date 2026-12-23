@@ -6,6 +6,8 @@ A double-entry financial ledger and payment processing API built with FastAPI an
 
 Every money movement is recorded as a transaction made of two or more ledger entries that must sum to zero per currency. Balances are never stored; they are derived from the ledger on every read, so a balance can't drift away from the entries behind it.
 
+![Terminal demo: posting a payment, safely retrying it with the same idempotency key, checking the balance, rejecting an unbalanced transaction, and receiving a signed webhook](docs/demo.gif)
+
 **Contents:** [Quickstart](#quickstart) · [How it works](#how-it-works) · [API](#api) · [Webhooks](#webhooks) · [Reconciliation](#reconciliation) · [Development](#development) · [Limitations](#limitations)
 
 ## Features
